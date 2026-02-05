@@ -9,17 +9,17 @@ oauth2-proxy:
       OAUTH2_PROXY_HTTP_ADDRESS: '0.0.0.0:4180'
       # Generate a secure cookie secret (e.g. `openssl rand -base64 24`)
       OAUTH2_PROXY_COOKIE_SECRET: 'SECURE KEY'
-      OAUTH2_PROXY_COOKIE_DOMAINS: '.example1.com'
-      OAUTH2_PROXY_WHITELIST_DOMAINS: '.example1.com'
+      OAUTH2_PROXY_COOKIE_DOMAINS: '.example1.com' # <-- URL you want to use
+      OAUTH2_PROXY_WHITELIST_DOMAINS: '.example1.com' # <-- URL you want to use
 
       # Provider Config
       OAUTH2_PROXY_PROVIDER: 'oidc'
       OAUTH2_PROXY_CLIENT_ID: 'GENERATED IN POCKET ID' # We will set this in Step 2
       OAUTH2_PROXY_CLIENT_SECRET: 'GENERATED IN POCKET ID' # We will get this in Step 2
-      OAUTH2_PROXY_OIDC_ISSUER_URL: 'https://auth.example1.com' # Pocket ID Issuer URL
+      OAUTH2_PROXY_OIDC_ISSUER_URL: 'https://auth.example1.com' # # <-- Your Pocket ID URL
 
       # Redirect Config
-      OAUTH2_PROXY_REDIRECT_URL: 'https://auth.example1.com/oauth2/callback'
+      OAUTH2_PROXY_REDIRECT_URL: 'https://auth.example1.com/oauth2/callback' # <-- Replace auth.example1.com part with URL you want to use
       OAUTH2_PROXY_EMAIL_DOMAINS: '*'
 
       # Optional: Pocket ID specific tweaks
@@ -28,7 +28,7 @@ oauth2-proxy:
       # CRITICAL: oauth2-proxy needs to resolve auth.example.com to reach Pocket ID.
       # Mapping this to your host IP ensures the request hits NPM (port 443)
       # and loops back correctly to Pocket ID with valid SSL.
-      - "auth.example1.com:[host-ip]"
+      - "auth.example1.com:[host-ip]" # <-- Replace with pocket-ID URL and host's IP address
 
 # ADD LINES BELOW IF IN THE SAME COMPOSE AS POCKET ID
 #    depends_on:
