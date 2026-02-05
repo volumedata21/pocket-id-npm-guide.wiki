@@ -40,4 +40,5 @@ oauth2-proxy:
      * OAUTH2_PROXY_COOKIE_SECRET: 'SECURE KEY' <--- Use the ```openssl rand -base64 24``` in your terminal to generate this number. It will be random.
      * OAUTH2_PROXY_COOKIE_DOMAINS: '.example1.com'
      * OAUTH2_PROXY_WHITELIST_DOMAINS: '.example1.com'
-3. Replace the variables in # Provider Config. You'll get these numbers in Pocket ID in the next step when you create a new Pocket ID OIDC client.
+3. Replace the variables in ```# Provider Config```. You'll get these numbers in Pocket ID in the next step when you create a new Pocket ID OIDC client.
+4. ```OAUTH2_PROXY_REDIRECT_URL: 'https://auth.example1.com/oauth2/callback'``` <br><br>**IMPORTANT** if you are using multiple domain names, this will change. For example, if you had 'example1.com' and 'example2.com' you should change this URL to match the URL you want to use. If you wanted to use example2.com, then it becomes  ```OAUTH2_PROXY_REDIRECT_URL: 'https://auth.example2.com/oauth2/callback'```
