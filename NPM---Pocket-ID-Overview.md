@@ -5,5 +5,9 @@ Pocket ID let's you secure your self-hosted apps via OIDC. Let's say you have 10
 You'll need to run one instance of Pocket ID and at least one instance of Oauth2. These are both run as Docker containers. You'll launch additional Oauth2 containers if you have multiple domain names you'd like use behind Pocket ID. For example, you might own example1.com and example2.com, using example1.com for services only accessible on your LAN and example2.com for services accessible via the internets. 
 
 ### The Quick Rundown
-I'm assuming you already have a running instance of Nginx Proxy Manager. First grab the docker compose file for Pocket ID, then the .env file, put them in the same folder, then change anything needed. At the very least you're editing that .env file. Then you'll have to create another compose file (or you can keep Oauth2 in the same compose file as your pocket-id instance), fill out all of the proper Oauth2 variables, and then launch your Oauth2 container. 
+I'm assuming you already have a running instance of Nginx Proxy Manager. 
+
+1. First grab the docker compose file for Pocket ID, then the .env file, put them in the same folder, then change anything needed. At the very least you're editing that .env file. 
+
+2. Then you'll have to create another compose file (or you can keep Oauth2 in the same compose file as your pocket-id instance), fill out all of the proper Oauth2 variables, and then launch your Oauth2 container. 
 
